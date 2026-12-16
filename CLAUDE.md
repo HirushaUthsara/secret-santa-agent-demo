@@ -10,7 +10,7 @@ A toy app for a talk demo. Read `SPEC.md` first: it is the definition of done.
 - `db/`, `infra/`: notes only for now.
 
 ## Commands
-- All checks: `bash scripts/check.sh` (Windows: `pwsh scripts/check.ps1`)
+- All checks: `bash scripts/check.sh` (Windows: `powershell -ExecutionPolicy Bypass -File scripts\check.ps1`)
 - Backend tests only: `cd backend && python -m pytest -q`
 - Lint: `cd backend && ruff check .`
 
