@@ -15,6 +15,7 @@ CONTRIBUTING.md         Git flow: branches, pull requests, releases, hotfixes
   hooks/                protect_tests.py, run_checks_on_stop.py
   agents/               reviewer (read-only), test-writer (drafts only)
   skills/run-checks/    how to run every check
+  skills/spec-interview/ /spec-interview: the agent interviews you, then writes the spec
 .github/workflows/      ci.yml: the CI/CD guardrail pipeline
 .vscode/                editor settings and extensions
 backend/                FastAPI + SQLite (the basic draw and API)
@@ -27,7 +28,7 @@ scripts/                check.sh / check.ps1: the same checks as CI
 ```
 
 ## Guardrails, in order
-1. **Spec and approved tests first.** A test-writer agent can draft tests into `tests-drafts/`; a human approves them and moves them into `backend/tests/` or `frontend/e2e/`.
+1. **Spec and approved tests first.** `/spec-interview` has the agent interview you and write the new rules into `SPEC.md`. A test-writer agent can draft tests into `tests-drafts/`; a human approves them and moves them into `backend/tests/` or `frontend/e2e/`.
 2. **Locked tests.** A PreToolUse hook and a deny rule stop the coding agent from editing approved tests.
 3. **Stop hook.** The agent can't finish until tests and lint pass.
 4. **Fresh reviewer.** A read-only reviewer agent checks the change against the spec.

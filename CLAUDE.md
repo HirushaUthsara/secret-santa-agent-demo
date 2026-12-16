@@ -7,6 +7,7 @@ A toy app for a talk demo. Read `SPEC.md` first: it is the definition of done.
 - `frontend/`: small React page (Vite). See `frontend/CLAUDE.md`.
 - `backend/tests/` and `frontend/e2e/`: approved tests. **Read-only for you.**
 - `tests-drafts/`: where the test-writer agent puts draft tests for a human to approve.
+- New features start with `/spec-interview`: interview the human, then add the approved rules to `SPEC.md`.
 - `db/`, `infra/`: notes only for now.
 
 ## Commands
