@@ -1,19 +1,59 @@
-# Secret Santa agent demo
+# Secret Santa draw: an AI coding agent demo
 
-A toy Secret Santa draw app, used in a talk on building software with AI coding agents.
+A toy app built live by an AI coding agent from a short spec and tests a human approved first. It holds no real people's data and no employer or client code.
 
-The idea: a human writes the spec and approves the tests. A coding agent then builds the app, and the tests decide when it is done. The agent can't edit the approved tests.
-
-This repository is a teaching example. It holds no real people's data and no code from any employer or client.
+The point of the demo: the agent writes the code; humans set the bar, and guardrails check every change.
 
 ## What's here
+```
+SPEC.md                 six rules: the definition of done
+CLAUDE.md               map and rules for the coding agent
+CONTRIBUTING.md         Git flow: branches, pull requests, releases, hotfixes
+.claude/
+  settings.json         hooks and deny rules (approved tests are read-only)
+  hooks/                protect_tests.py, run_checks_on_stop.py
+  agents/               reviewer (read-only), test-writer (drafts only)
+  skills/run-checks/    how to run every check
+.github/workflows/      ci.yml: the CI/CD guardrail pipeline
+.vscode/                editor settings and extensions
+backend/                FastAPI + SQLite (app/ is written live)
+  tests/                approved unit and API tests (locked)
+frontend/               small React page (written live)
+  e2e/                  approved Playwright test (locked)
+tests-drafts/           test-writer drafts waiting for a human
+db/ infra/              notes
+scripts/                check.sh / check.ps1: the same checks as CI
+```
 
-- `SPEC.md`: the six rules the app must follow.
+## Guardrails, in order
+1. **Spec and approved tests first.** A test-writer agent can draft tests into `tests-drafts/`; a human approves them and moves them into `backend/tests/` or `frontend/e2e/`.
+2. **Locked tests.** A PreToolUse hook and a deny rule stop the coding agent from editing approved tests.
+3. **Stop hook.** The agent can't finish until tests and lint pass.
+4. **Fresh reviewer.** A read-only reviewer agent checks the change against the spec.
+5. **CI on every pull request** into `develop` or `main` (see below), including hidden tests the agent never sees.
+6. **Branch rules.** `main` and `develop` only change through pull requests that pass CI and a human review.
 
-The app code and the tests come later.
+## CI/CD pipeline (`.github/workflows/ci.yml`)
+| Job | What it checks | Required to merge |
+| :- | :- | :- |
+| `quality` | ruff lint and format, mypy types, unit and API tests, coverage 90% or more | yes |
+| `hidden-tests` | tests stored as a repo secret, never in the repo, so the agent can't see them | yes |
+| `security` | gitleaks secret scan, pip-audit dependency check | yes |
+| `e2e` | frontend build and one Playwright test, once `frontend/` exists | yes |
+| `release` | on a push to `main` only: tag `v<version>` and attach the built package | no (runs after merge) |
 
-## Planned stack
+The "required" column takes effect once branch protection is on. GitHub offers branch protection on private repositories only with paid plans; on GitHub Free it needs the repo to be public.
 
-- Backend: FastAPI with a small database
-- Frontend: a small React page
-- Tests: unit tests for the draw rules, an API test, and one end-to-end browser test
+### Hidden tests
+Add them as a repository secret named `HIDDEN_TESTS` (Settings, then Secrets and variables, then Actions) holding the text of one pytest file. CI writes it to a temp folder and runs it against the app. If the secret isn't set, the job says so and passes.
+
+## Run it locally
+```
+cd backend
+python -m pip install -e ".[dev]"
+cd ..
+bash scripts/check.sh          # Windows: pwsh scripts/check.ps1
+```
+
+## Git flow
+See `CONTRIBUTING.md`. Short version: features branch off `develop` and come back by pull request; `release/x.y` goes to `main` with a version tag and back to `develop`; `hotfix/*` starts from `main` and goes to both.
