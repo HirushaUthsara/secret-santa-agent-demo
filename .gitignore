@@ -9,3 +9,5 @@ test-results/
 playwright-report/
 .coverage
 coverage.xml
+*.egg-info/
+.claude/settings.local.json

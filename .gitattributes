@@ -1,0 +1,2 @@
+# Keep shell scripts with LF endings so they run on Windows checkouts too
+*.sh text eol=lf

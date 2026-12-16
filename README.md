@@ -54,7 +54,7 @@ Add them as a repository secret named `HIDDEN_TESTS` (Settings, then Secrets and
 cd backend
 python -m pip install -e ".[dev]"
 cd ..
-bash scripts/check.sh          # Windows: pwsh scripts/check.ps1
+bash scripts/check.sh          # Windows: powershell -ExecutionPolicy Bypass -File scripts\check.ps1
 ```
 
 ## Git flow

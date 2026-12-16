@@ -1,5 +1,5 @@
 # Every check that decides "done". Same steps as the CI quality, hidden-tests and e2e jobs.
-# Run from the repo root: pwsh scripts/check.ps1
+# Run from the repo root: powershell -ExecutionPolicy Bypass -File scripts\check.ps1
 $status = 0
 Push-Location (Join-Path $PSScriptRoot "..\backend")
 try {
