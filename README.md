@@ -9,6 +9,7 @@ The point of the demo: the agent writes the code; humans set the bar, and guardr
 SPEC.md                 six rules: the definition of done
 CLAUDE.md               map and rules for the coding agent
 CONTRIBUTING.md         Git flow: branches, pull requests, releases, hotfixes
+.pre-commit-config.yaml git hooks: the same checks at commit time
 .claude/
   settings.json         hooks and deny rules (approved tests are read-only)
   hooks/                protect_tests.py, run_checks_on_stop.py
@@ -31,7 +32,8 @@ scripts/                check.sh / check.ps1: the same checks as CI
 3. **Stop hook.** The agent can't finish until tests and lint pass.
 4. **Fresh reviewer.** A read-only reviewer agent checks the change against the spec.
 5. **CI on every pull request** into `develop` or `main` (see below), including hidden tests the agent never sees.
-6. **Branch rules.** `main` and `develop` only change through pull requests that pass CI and a human review.
+6. **Branch rules.** `main` and `develop` only change through pull requests that pass CI; a person reviews and merges.
+7. **Git hooks.** `.pre-commit-config.yaml` runs lint, format and tests at commit time.
 
 ## CI/CD pipeline (`.github/workflows/ci.yml`)
 | Job | What it checks | Required to merge |
@@ -40,7 +42,7 @@ scripts/                check.sh / check.ps1: the same checks as CI
 | `hidden-tests` | tests stored as a repo secret, never in the repo, so the agent can't see them | yes |
 | `security` | gitleaks secret scan, pip-audit dependency check | yes |
 | `e2e` | frontend build and one Playwright test, once `frontend/` exists | yes |
-| `release` | on a push to `main` only: tag `v<version>` and attach the built package | no (runs after merge) |
+| `release` | on a push to `main` only: tag `v<version>` from `backend/pyproject.toml` and attach the built package (bump the version first) | no (runs after merge) |
 
 The "required" column takes effect once branch protection is on. GitHub offers branch protection on private repositories only with paid plans; on GitHub Free it needs the repo to be public.
 

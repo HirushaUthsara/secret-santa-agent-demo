@@ -25,7 +25,8 @@ Atlassian's own summary of the flow:
 
 ## Rules
 - Nobody pushes straight to `main` or `develop`. Every change goes through a pull request.
-- CI must pass before merge, and a person approves every pull request. The reviewer agent can comment; it can't approve.
+- CI must pass before merge, and a person reviews and merges every pull request. The reviewer agent can comment; it can't approve. On a team, require at least one approval; GitHub doesn't let authors approve their own pull requests, so this solo demo repo requires none.
+- Git hooks (`.pre-commit-config.yaml`) run lint, format and tests at commit time: `pip install pre-commit && pre-commit install`.
 - The coding agent works only on `feature/*` branches. A hook blocks it from pushing to `main` or `develop`.
 - The `release` job in CI tags `main` with the version in `backend/pyproject.toml` after a release or hotfix merge, so bump the version on the release or hotfix branch.
 
@@ -43,11 +44,11 @@ git switch develop && git pull
 git switch -c release/0.1
 # set the version in backend/pyproject.toml, fix only release blockers
 # open a pull request into main; after it merges, CI tags v0.1.0
-# then open a pull request from main back into develop
+# then open a pull request from release/0.1 back into develop
 ```
 Hotfix:
 ```
 git switch main && git pull
 git switch -c hotfix/fix-name
-# bump the patch version, open a pull request into main, then merge main into develop
+# bump the patch version, open a pull request into main, then one from the hotfix branch into develop
 ```

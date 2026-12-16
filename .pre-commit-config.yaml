@@ -1,0 +1,23 @@
+# Git hooks: the same checks at commit time, for commits made by hand too.
+# Set up once: pip install pre-commit && pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check backend
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format --check backend
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: pytest
+        name: pytest
+        entry: bash -c 'cd backend && python -m pytest -q; c=$?; [ $c -eq 5 ] && exit 0 || exit $c'
+        language: system
+        types: [python]
+        pass_filenames: false
