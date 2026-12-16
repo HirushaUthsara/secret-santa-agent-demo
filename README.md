@@ -1,12 +1,12 @@
 # Secret Santa draw: an AI coding agent demo
 
-A toy app built live by an AI coding agent from a short spec and tests a human approved first. It holds no real people's data and no employer or client code.
+A toy app that grows one spec at a time: the basic draw is in place, and an AI coding agent adds each new rule from tests a human approved first. It holds no real people's data and no employer or client code.
 
 The point of the demo: the agent writes the code; humans set the bar, and guardrails check every change.
 
 ## What's here
 ```
-SPEC.md                 six rules: the definition of done
+SPEC.md                 the rules: the definition of done
 CLAUDE.md               map and rules for the coding agent
 CONTRIBUTING.md         Git flow: branches, pull requests, releases, hotfixes
 .pre-commit-config.yaml git hooks: the same checks at commit time
@@ -17,9 +17,9 @@ CONTRIBUTING.md         Git flow: branches, pull requests, releases, hotfixes
   skills/run-checks/    how to run every check
 .github/workflows/      ci.yml: the CI/CD guardrail pipeline
 .vscode/                editor settings and extensions
-backend/                FastAPI + SQLite (app/ is written live)
+backend/                FastAPI + SQLite (the basic draw and API)
   tests/                approved unit and API tests (locked)
-frontend/               small React page (written live)
+frontend/               small React page and one Playwright test
   e2e/                  approved Playwright test (locked)
 tests-drafts/           test-writer drafts waiting for a human
 db/ infra/              notes

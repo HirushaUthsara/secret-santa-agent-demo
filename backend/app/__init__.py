@@ -1,1 +1,1 @@
-"""Secret Santa backend. The code is written live in the demo, from SPEC.md and the approved tests."""
+"""Secret Santa backend: the basic app. New rules from SPEC.md are added in the demo."""
